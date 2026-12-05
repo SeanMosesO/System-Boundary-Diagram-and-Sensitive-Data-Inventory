@@ -1,0 +1,6 @@
+Key Security Controls
+Header Spoofing Prevention: Incoming x-clinic-id, x-clinician-id, and x-user-role headers are deleted before setting verified Clerk session values so clients cannot forge tenant or role headers.
+
+Tenant & Role Gate: Missing clinicId or roles outside clinician, admin, and intake_coordinator return 403 on API routes or redirect on page routes.
+
+Fail-Closed Rate Limiting: Per-clinic limits (60 requests per minute per clinicId) return 503 if Upstash Redis is unreachable, preventing unthrottled AI/payer API bursts during outages.

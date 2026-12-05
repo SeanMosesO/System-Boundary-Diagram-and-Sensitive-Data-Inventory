@@ -1,0 +1,6 @@
+Security & Integration Notes
+Tenant-Isolated Vector Filtering: Every Upstash Vector query filters by clinicId, payerId, and cptCode so policy chunks from one clinic or health plan never bleed into another tenant's retrieval context.
+
+Server-Only OAuth2 & Payer Credentials: AVAILITY_CLIENT_ID, AVAILITY_CLIENT_SECRET, and UPSTASH_VECTOR_REST_TOKEN stay strictly in server environment variables and never serialize into client bundles.
+
+Resilient Fallback: If Availity's OAuth or authorization endpoint times out or returns a non-OK status, the action still returns retrieved Upstash Vector policy excerpts and marks statusSource: 'vector_fallback'.
